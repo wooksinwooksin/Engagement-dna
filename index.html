@@ -1,0 +1,348 @@
+<!doctype html><html lang="ko"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Engagement DNA | 2027 KOM</title><style>
+:root{font-family:Pretendard,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#17343b;background:#f4f7f7}*{box-sizing:border-box}body{margin:0;overflow-x:hidden}.wrap{max-width:720px;margin:auto;padding:22px 16px calc(60px + env(safe-area-inset-bottom))}.card{background:white;border-radius:20px;padding:25px 20px;box-shadow:0 8px 28px #15394412;margin:14px 0}.brand{font-weight:800;color:#d83c32;letter-spacing:.08em;font-size:13px}h1{font-size:31px;margin:10px 0}h2{font-size:22px;margin:5px 0 15px}p{line-height:1.65}.muted{color:#63747a;font-size:14px}.pill{display:inline-block;padding:6px 11px;border-radius:100px;background:#e8f1f3;font-weight:700;font-size:13px}.progress{height:7px;background:#e9eeee;border-radius:8px;overflow:hidden;margin:15px 0 25px}.bar{height:100%;background:#d43d34;transition:width .2s}.options{display:grid;gap:10px}.option{width:100%;padding:16px;text-align:left;background:#f7fafb;border:2px solid #e2e9eb;border-radius:13px;font:inherit;color:inherit;cursor:pointer;line-height:1.5;min-height:44px}.option:focus-visible,.btn:focus-visible{outline:3px solid #1675ae;outline-offset:2px}.option:hover{border-color:#ce4a43}.btn{background:#d83c32;color:white;border:0;border-radius:12px;padding:14px 20px;font-weight:750;font-size:15px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.secondary{background:#e8eef0;color:#17343b}.outline{background:white;color:#17343b;border:2px solid #d5e0e3}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.section{padding:14px 0;border-bottom:1px solid #e8eeee}.section:last-child{border:0}.section strong{color:#145b6b;display:block;margin-bottom:4px}.hidden{display:none}.badge{font-weight:800;font-size:27px}.disclaimer{font-size:12px;color:#68797d;margin-top:22px}.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:#17343b;color:white;padding:11px 18px;border-radius:100px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px #00000028}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}@media print{body{background:white}.wrap{padding:0;max-width:none}.card{box-shadow:none;margin:0;padding:0}.noprint{display:none!important}}
+</style></head><body><main class="wrap"><div class="brand">2027 KOM · ENGAGEMENT DNA</div><section class="card" id="app" aria-live="polite"></section></main><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
+(()=>{'use strict';
+const root=document.getElementById('app');
+const toastEl=document.getElementById('toast');
+const SHARE_URL='https://wooksinwooksin.github.io/engagement-dna/';
+const types=['Achiever','Explorer','Connector','Contributor'];
+const colors=['#d95843','#d5a025','#247fa9','#278b6a'];
+const qs=[
+['업무를 마쳤을 때 가장 큰 만족을 느끼는 순간은?',['목표를 달성하고 결과가 보일 때','새로운 방식을 시도하며 배웠을 때','동료와 힘을 합쳐 해냈을 때','누군가에게 실질적인 도움이 되었을 때'],[0,1,2,3]],
+['새로운 프로젝트를 맡을 때 가장 기대되는 것은?',['이전에 없던 경험과 성장 기회','공동의 목표를 향한 팀워크','조직과 고객에게 만드는 긍정적 영향','도전적인 목표를 완수하는 성취감'],[1,2,3,0]],
+['몰입이 가장 잘 되는 환경은?',['사람들과 자유롭게 의견을 주고받는 환경','내 일이 왜 중요한지 분명한 환경','우선순위와 성공 기준이 명확한 환경','실험하고 배우는 것이 장려되는 환경'],[2,3,0,1]],
+['어려운 상황에서 나를 다시 움직이게 하는 것은?',['이 일이 가져올 의미 있는 변화','끝까지 해내고 싶은 목표','새로운 해결책을 찾는 과정','함께할 수 있는 동료와 신뢰'],[3,0,1,2]],
+['업무에서 가장 오래 집중하게 되는 순간은?',['어려운 목표를 하나씩 완수해 나갈 때','새로운 방법을 시도하며 배워 나갈 때','동료들과 아이디어를 주고받으며 해결책을 찾을 때','내 일이 실제로 누군가에게 도움이 되는 것을 확인할 때'],[0,1,2,3]]];
+const reports=[
+['성취형','명확한 목표가 있을 때 가장 빛나는 사람','목표가 분명하고 진척과 결과를 확인할 수 있을 때 에너지를 얻는 경향이 있습니다. 단순히 바쁜 것보다 무엇을 완수했는지가 중요합니다.','우선순위가 수시로 바뀌거나 무엇이 성공인지 불분명할 때 집중력이 떨어질 수 있습니다. 너무 많은 목표를 동시에 추구하는 것도 몰입을 방해할 수 있습니다.','올해 가장 중요한 목표 하나를 정하고 그 결과를 확인할 수 있는 기준을 만들어 보세요. 매주 10분씩 진척을 확인하며 노력과 성과를 연결해 보세요.','명확한 목표와 우선순위, 구체적인 피드백이 도움이 됩니다. 여러 요청이 충돌할 때 무엇이 가장 중요한지 함께 정하는 것도 필요합니다.','이번 주 가장 중요한 결과는 무엇이며, 그것을 위해 줄일 일은 무엇인가요?'],
+['성장형','새로운 시도에서 에너지를 얻는 사람','새로운 것을 배우고 익숙하지 않은 문제를 해결할 때 에너지를 얻는 경향이 있습니다. 새로운 시도를 통해 자신의 역량이 성장하는 경험이 중요합니다.','반복적인 업무만 계속되거나 새로운 것을 배울 기회가 부족하면 몰입이 떨어질 수 있습니다. 반대로 너무 많은 새로운 일을 동시에 시작하면 집중력이 분산될 수도 있습니다.','현재 맡은 업무 중 하나를 골라 새로운 방법을 시도해 보세요. 시도한 결과와 배운 점을 기록하고 실제 업무 개선으로 연결해 보세요.','새로운 업무를 경험하고 배운 것을 적용할 기회가 도움이 됩니다. 작은 시도를 허용하고 결과에 대한 피드백을 제공하는 환경도 중요합니다.','이번 달에 새롭게 시도해 보고 싶은 업무 방식 하나는 무엇인가요?'],
+['관계형','함께 해결할 때 힘이 나는 사람','동료들과 생각을 나누고 함께 문제를 해결할 때 에너지를 얻는 경향이 있습니다. 서로 다른 사람들의 역량을 연결해 공동의 결과를 만들어내는 경험이 중요합니다.','부서 간 소통이 단절되거나 역할과 책임이 불명확할 때 몰입이 떨어질 수 있습니다. 다른 사람들을 돕느라 자신의 업무에 집중할 시간이 부족해지는 것도 주의해야 합니다.','현재 혼자 해결하기 어려운 업무 하나를 선택해 관련 동료와 짧게 논의해 보세요. 대화가 끝날 때는 담당자와 다음 행동을 명확히 정해 협업을 실제 성과로 연결해 보세요.','원활한 정보 공유와 명확한 역할 분담이 도움이 됩니다. 부서 간 협업을 지원하고 서로의 의견을 자유롭게 나눌 수 있는 환경도 중요합니다.','지금 혼자 고민하는 일 중 함께 해결하면 더 좋은 결과를 만들 수 있는 것은 무엇인가요?'],
+['기여형','내 일이 만드는 가치를 알 때 힘이 나는 사람','자신의 일이 고객, 동료 또는 조직에 실질적인 도움이 된다는 것을 확인할 때 에너지를 얻는 경향이 있습니다. 자신의 역할이 만들어내는 의미와 영향력을 이해하는 것이 중요합니다.','자신이 하는 일이 어디에 활용되는지 알 수 없거나 기여한 결과를 확인하기 어려울 때 몰입이 떨어질 수 있습니다. 다른 사람에게 도움이 되고 싶은 마음에 너무 많은 요청을 받아들이는 것도 주의해야 합니다.','현재 맡은 업무 하나를 선택해 그 일이 누구에게 어떤 도움을 주는지 확인해 보세요. 작은 개선이라도 실제로 만들어낸 변화를 기록하고 공유해 보세요.','업무가 고객과 조직에 만드는 가치를 구체적으로 공유하는 것이 도움이 됩니다. 눈에 잘 띄지 않는 기여도 인정하고 실제 성과와 연결해 피드백하는 환경이 중요합니다.','내가 하는 일 중 누군가에게 실제로 도움이 된 순간은 언제였나요?']];
+
+let step=-1,answers=[],scores=[0,0,0,0],toastTimer=null;
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+const add=(tag,cls,text,parent=root)=>{const n=el(tag,cls,text);parent.append(n);return n};
+const button=(label,fn,cls='btn',parent=root)=>{const b=add('button',cls,label,parent);b.type='button';b.addEventListener('click',fn);return b};
+const clear=()=>root.replaceChildren();
+
+function showToast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2600);
+}
+
+function copyFallback(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.setAttribute('readonly','');
+  ta.style.position='fixed';
+  ta.style.left='-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0,ta.value.length);
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  ta.remove();
+  return ok;
+}
+
+async function copyToClipboard(text){
+  if(navigator.clipboard&&window.isSecureContext){
+    try{
+      await navigator.clipboard.writeText(text);
+      return true;
+    }catch(e){}
+  }
+  return copyFallback(text);
+}
+
+async function shareContent(title,text){
+  if(navigator.share){
+    try{
+      await navigator.share({title,text,url:SHARE_URL});
+      return;
+    }catch(e){
+      if(e&&e.name==='AbortError')return;
+    }
+  }
+  const full=`${text}\n${SHARE_URL}`;
+  const ok=await copyToClipboard(full);
+  showToast(ok?'공유 문구와 링크를 복사했어요!':'링크를 복사하지 못했어요.');
+}
+
+function wrapLines(ctx,text,maxWidth){
+  const lines=[];
+  let line='';
+  for(const ch of text){
+    const test=line+ch;
+    if(ctx.measureText(test).width>maxWidth&&line.length>0){
+      lines.push(line);
+      line=ch===' '?'':ch;
+    }else{
+      line=test;
+    }
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+
+function buildPdfFromJpeg(jpegBytes,imgW,imgH){
+  const enc=new TextEncoder();
+  const pageW=595.28,pageH=841.89;
+  const contentStr=`q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+  const parts=[];
+  const offsets=[0];
+  let len=0;
+  const pushStr=s=>{const b=enc.encode(s);parts.push(b);len+=b.length};
+  const pushBytes=b=>{parts.push(b);len+=b.length};
+
+  pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+  offsets.push(len);
+  pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offsets.push(len);
+  pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  offsets.push(len);
+  pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+  offsets.push(len);
+  pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+  pushBytes(jpegBytes);
+  pushStr('\nendstream\nendobj\n');
+  offsets.push(len);
+  pushStr(`5 0 obj\n<< /Length ${contentStr.length} >>\nstream\n${contentStr}endstream\nendobj\n`);
+
+  const xrefPos=len;
+  let xref=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`;
+  for(let k=1;k<offsets.length;k++){
+    xref+=String(offsets[k]).padStart(10,'0')+' 00000 n \n';
+  }
+  xref+=`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+  pushStr(xref);
+  return new Blob(parts,{type:'application/pdf'});
+}
+
+function buildResultText(i){
+  const names=['① 내가 몰입하는 조건 · When I Thrive','② 몰입을 방해하는 요인 · What Drains Me','③ 2027년 실천 아이디어 · My 2027 Action','④ 동료와 리더가 도울 수 있는 환경 · What Helps Me','MY TAKEAWAY'];
+  const lines=[`[2027 KOM · ENGAGEMENT DNA]`,`${types[i].toUpperCase()} · ${reports[i][0]}`,reports[i][1],''];
+  for(let j=0;j<5;j++){
+    lines.push(names[j]);
+    lines.push(reports[i][j+2]);
+    lines.push('');
+  }
+  lines.push(`진단 링크: ${SHARE_URL}`);
+  return lines.join('\n');
+}
+
+function renderResultCanvas(i){
+  const W=1240,H=1754;
+  const canvas=document.createElement('canvas');
+  canvas.width=W;
+  canvas.height=H;
+  const ctx=canvas.getContext('2d');
+
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,W,H);
+
+  ctx.fillStyle='#d83c32';
+  ctx.fillRect(0,0,W,14);
+
+  const pad=88,maxW=W-pad*2;
+  let y=96;
+
+  ctx.font='800 24px Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  ctx.fillStyle='#d83c32';
+  ctx.fillText('2027 KOM · ENGAGEMENT DNA',pad,y);
+  y+=44;
+
+  ctx.font='700 22px Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  const pillText='MY ENGAGEMENT DNA';
+  const pillW=ctx.measureText(pillText).width+36;
+  ctx.fillStyle='#e8f1f3';
+  if(ctx.roundRect){
+    ctx.beginPath();
+    ctx.roundRect(pad,y,pillW,44,22);
+    ctx.fill();
+  }else{
+    ctx.fillRect(pad,y,pillW,44);
+  }
+  ctx.fillStyle='#17343b';
+  ctx.fillText(pillText,pad+18,y+30);
+  y+=92;
+
+  ctx.font='800 54px Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  ctx.fillStyle=colors[i];
+  ctx.fillText(`${types[i].toUpperCase()} · ${reports[i][0]}`,pad,y);
+  y+=52;
+
+  ctx.font='600 30px Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  ctx.fillStyle='#17343b';
+  for(const ln of wrapLines(ctx,reports[i][1],maxW)){
+    ctx.fillText(ln,pad,y);
+    y+=42;
+  }
+  y+=18;
+
+  ctx.strokeStyle='#dce5e7';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(pad,y);
+  ctx.lineTo(W-pad,y);
+  ctx.stroke();
+  y+=48;
+
+  const names=['① 내가 몰입하는 조건 · When I Thrive','② 몰입을 방해하는 요인 · What Drains Me','③ 2027년 실천 아이디어 · My 2027 Action','④ 동료와 리더가 도울 수 있는 환경 · What Helps Me','MY TAKEAWAY'];
+  for(let j=0;j<5;j++){
+    ctx.font='700 26px Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.fillStyle='#145b6b';
+    ctx.fillText(names[j],pad,y);
+    y+=40;
+
+    ctx.font='400 24px Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.fillStyle='#17343b';
+    const bodyLines=wrapLines(ctx,reports[i][j+2],maxW);
+    for(const ln of bodyLines){
+      ctx.fillText(ln,pad,y);
+      y+=36;
+    }
+    y+=22;
+    if(j<4){
+      ctx.strokeStyle='#eef3f4';
+      ctx.lineWidth=1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad,y-10);
+      ctx.lineTo(W-pad,y-10);
+      ctx.stroke();
+      y+=18;
+    }
+  }
+
+  ctx.font='400 20px Pretendard, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  ctx.fillStyle='#68797d';
+  const disc='이 결과는 공식 심리검사가 아닌 자기탐색 활동입니다. 자신의 몰입 조건을 이해하고 업무에 적용하는 참고자료로 활용해 주세요.';
+  let dy=H-96;
+  for(const ln of wrapLines(ctx,disc,maxW)){
+    ctx.fillText(ln,pad,dy);
+    dy+=30;
+  }
+  return canvas;
+}
+
+function triggerDownload(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+function downloadResultImage(i){
+  const canvas=renderResultCanvas(i);
+  const dataUrl=canvas.toDataURL('image/png');
+  const a=document.createElement('a');
+  a.href=dataUrl;
+  a.download=`Engagement-DNA-${types[i]}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast('결과 이미지를 저장했어요!');
+}
+
+function buildResultPdfBlob(i){
+  const canvas=renderResultCanvas(i);
+  const dataUrl=canvas.toDataURL('image/jpeg',0.92);
+  const b64=dataUrl.split(',')[1];
+  const bin=atob(b64);
+  const jpegBytes=new Uint8Array(bin.length);
+  for(let k=0;k<bin.length;k++)jpegBytes[k]=bin.charCodeAt(k);
+  return buildPdfFromJpeg(jpegBytes,canvas.width,canvas.height);
+}
+
+async function downloadResultPdf(i){
+  const filename=`Engagement-DNA-${types[i]}.pdf`;
+  const blob=buildResultPdfBlob(i);
+  let file=null;
+  try{file=new File([blob],filename,{type:'application/pdf'});}catch(e){}
+  let canShareFile=false;
+  if(file&&navigator.canShare){
+    try{canShareFile=!!navigator.canShare({files:[file]});}catch(e){canShareFile=false;}
+  }
+  if(canShareFile){
+    try{
+      await navigator.share({files:[file],title:'Engagement DNA | 2027 KOM'});
+      showToast('PDF 파일을 공유했어요!');
+      return;
+    }catch(e){
+      if(e&&e.name==='AbortError')return;
+    }
+  }
+  triggerDownload(blob,filename);
+  showToast('PDF 파일을 저장했어요!');
+}
+
+function intro(){
+  clear();
+  add('span','pill','약 3분 · 5문항 · 로그인 불필요');
+  add('h1','','What Drives You at Work?');
+  add('p','','나에게 중요한 몰입 조건을 발견하고 2027년의 작은 실천 아이디어를 확인해 보세요.');
+  add('p','muted','정답은 없습니다. 매 문항에서 지금의 나와 가장 가까운 답을 선택하세요.');
+  const actions=add('div','actions');
+  button('진단 시작',()=>{step=0;answers=[];scores=[0,0,0,0];question()},'btn',actions);
+  button('테스트 링크 공유',()=>shareContent('Engagement DNA | 2027 KOM','2027 KOM Engagement DNA 자기진단! 나에게 중요한 몰입 조건을 확인해 보세요.'),'btn secondary',actions);
+  add('p','disclaimer','이 활동은 공식 심리검사가 아닌 자기탐색 활동입니다. 답변은 이 페이지 안에서만 처리하며 서버로 전송하거나 저장하지 않습니다.');
+}
+
+function question(){
+  clear();
+  add('span','pill',`질문 ${step+1} / 5`);
+  const prog=add('div','progress');
+  const bar=add('div','bar','',prog);
+  bar.style.width=`${step*20}%`;
+  add('h2','',qs[step][0]);
+  const opts=add('div','options');
+  qs[step][1].forEach((text,i)=>button(`${'ABCD'[i]}. ${text}`,()=>{answers.push(i);scores[qs[step][2][i]]++;step++;if(step<5)question();else resolve()},'option',opts));
+  const act=add('div','actions');
+  if(step>0)button('이전 질문',()=>{step--;const a=answers.pop();scores[qs[step][2][a]]--;question()},'btn secondary',act);
+}
+
+function resolve(){
+  const max=Math.max(...scores);
+  const ties=scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0);
+  if(ties.length===1){result(ties[0]);return}
+  clear();
+  add('span','pill','동점 결과');
+  add('h2','','두 가지 이상 몰입 요인이 비슷하게 나타났어요.');
+  add('p','','지금의 나에게 가장 가까운 하나를 선택해 주세요.');
+  const opts=add('div','options');
+  ties.forEach(i=>button(`${types[i]} · ${reports[i][0]} — ${reports[i][1]}`,()=>result(i),'option',opts));
+}
+
+function result(i){
+  clear();
+  add('span','pill','MY ENGAGEMENT DNA');
+  const heading=add('h1','badge',`${types[i].toUpperCase()} · ${reports[i][0]}`);
+  heading.style.color=colors[i];
+  add('p','',reports[i][1]);
+  const names=['① 내가 몰입하는 조건 · When I Thrive','② 몰입을 방해하는 요인 · What Drains Me','③ 2027년 실천 아이디어 · My 2027 Action','④ 동료와 리더가 도울 수 있는 환경 · What Helps Me','MY TAKEAWAY'];
+  for(let j=0;j<5;j++){
+    const box=add('div','section');
+    add('strong','',names[j],box);
+    add('p','',reports[i][j+2],box);
+  }
+  add('p','disclaimer','이 결과는 공식 심리검사가 아닌 자기탐색 활동입니다. 자신의 몰입 조건을 이해하고 업무에 적용하는 참고자료로 활용해 주세요.');
+  const actions=add('div','actions noprint');
+  button('다시 진단하기',intro,'btn secondary',actions);
+  button('공유하기',()=>shareContent('Engagement DNA | 2027 KOM',`나의 2027 KOM Engagement DNA는 [${types[i].toUpperCase()} · ${reports[i][0]}]!\n"${reports[i][1]}"\n\n테스트 해보기 👇`),'btn outline',actions);
+  button('결과 전체 복사',async()=>{
+    const ok=await copyToClipboard(buildResultText(i));
+    showToast(ok?'결과 전체를 복사했어요!':'복사에 실패했어요.');
+  },'btn secondary',actions);
+  button('결과 이미지 저장',()=>downloadResultImage(i),'btn secondary',actions);
+  button('PDF 파일 저장',()=>downloadResultPdf(i),'btn',actions);
+}
+
+intro();
+})();
+</script></body></html>
